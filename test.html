@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BPM Test</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; max-width: 400px; margin: auto; }
+    input, button { width: 100%; padding: 12px; margin: 8px 0; font-size: 16px; border-radius: 8px; border: 1px solid #ccc; box-sizing: border-box; }
+    button { background: #007bff; color: white; border: none; cursor: pointer; }
+    #result { margin-top: 16px; padding: 12px; border-radius: 8px; text-align: center; font-size: 18px; font-weight: bold; display: none; }
+    .seizure { background: #ffdddd; color: #cc0000; }
+    .normal  { background: #ddffdd; color: #006600; }
+  </style>
+</head>
+<body>
+  <h2>Seizure Detection Test</h2>
+  <label>BPM:</label>
+  <input type="number" id="bpm" value="75" min="40" max="200">
+  <label>Movement (0 ya 1):</label>
+  <input type="number" id="mov" value="0" min="0" max="1">
+  <button onclick="sendData()">Send to Server</button>
+  <div id="result"></div>
+  <script>
+    const SERVER = "https://hamlet-arson-monogram.ngrok-free.dev";
+    async function sendData() {
+      const bpm = parseInt(document.getElementById('bpm').value);
+      const mov = parseInt(document.getElementById('mov').value);
+      const resultDiv = document.getElementById('result');
+      resultDiv.style.display = 'block';
+      resultDiv.textContent = 'Sending...';
+      resultDiv.className = '';
+      try {
+        const res = await fetch(SERVER + '/alert', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ heart_rate: bpm, movement: mov })
+        });
+        const data = await res.json();
+        const result = data.result.toUpperCase();
+        resultDiv.textContent = result + ' (' + data.confidence + '%)';
+        resultDiv.className = result === 'SEIZURE' ? 'seizure' : 'normal';
+      } catch(e) {
+        resultDiv.textContent = 'Error: ' + e.message;
+        resultDiv.className = 'seizure';
+      }
+    }
+  </script>
+</body>
+</html>

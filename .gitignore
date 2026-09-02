@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.pyc
+.env
+*.mp4
+*.avi
+*.webm
+patient_data/
+ngrok-v3-stable-linux-amd64.zip
