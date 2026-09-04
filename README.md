@@ -240,20 +240,24 @@ The current system is intended for:
 
 ## 🔮 Future Improvements
 
-* Larger and more diverse datasets
-* Improved machine learning models
-* Deep learning-based temporal analysis
-* Reduction of false positives
-* Reduction of false negatives
-* Patient-specific model evaluation
-* Better real-time performance
-* Secure remote monitoring
-* Privacy-preserving video processing
-* Edge-device deployment
-* Improved emergency notification systems
-* Clinical validation
-* Hospital-based pilot testing
-* Medical and regulatory assessment
+### 📶 Wearable Integration (Smartwatch/Band)
+
+A key future direction for this project is integrating a smartwatch or wearable band 
+to extend seizure monitoring beyond camera-based environments (home/hospital) to 
+anywhere the patient goes.
+
+Planned capabilities include:
+
+* Continuous heart rate (HR) and blood pressure (BP) monitoring via wearable sensors
+* Patient-specific threshold configuration for abnormal HR/BP patterns
+* Automatic detection when readings exceed safe limits
+* Instant emergency call/SMS notification to the patient's guardian or caregiver
+* Real-time GPS live location sharing during an emergency alert
+* Continuous monitoring independent of location — not limited to camera coverage
+
+This wearable-based approach would allow the system to protect patients even when 
+they are alone, outdoors, or away from any camera-monitored environment, making 
+seizure detection more accessible and practical for everyday use.
 
 ---
 
