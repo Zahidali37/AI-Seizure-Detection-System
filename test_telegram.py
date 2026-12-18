@@ -1,7 +1,8 @@
+import os
 import requests
 
-bot_token = "8586229165:AAEf49wuZg3Y5LkxRkYcx5wm6wvOV3OSVO0"
-chat_id = "6479342853"
+bot_token = os.environ["TELEGRAM_BOT_TOKEN"]
+chat_id = os.environ["TELEGRAM_CHAT_ID"]
 
 url = f"https://api.telegram.org/bot{bot_token}/sendMessage"
 

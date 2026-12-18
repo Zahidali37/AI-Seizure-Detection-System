@@ -1,3 +1,4 @@
+import os
 import numpy as np
 import pandas as pd
 import requests
@@ -11,8 +12,10 @@ from sklearn.metrics import accuracy_score
 # 🔔 TELEGRAM ALERT FUNCTION
 # -----------------------------
 def send_telegram_alert():
-    bot_token = "8586229165:AAEf49wuZg3Y5LkxRkYcx5wm6wvOV3OSVO0"   # 👈 PUT YOUR TOKEN HERE
-    chat_id = "6479342853"
+    bot_token = os.getenv("TELEGRAM_BOT_TOKEN")
+    chat_id = os.getenv("TELEGRAM_CHAT_ID")
+    if not bot_token or not chat_id:
+        return
 
     message = "⚠️ Seizure Risk Detected! Please check immediately!"
 
